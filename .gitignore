@@ -1,0 +1,6 @@
+# Maven
+target/
+
+# Test Reports
+/test-output
+/allure-results
