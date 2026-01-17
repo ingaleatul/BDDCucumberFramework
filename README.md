@@ -1,72 +1,116 @@
-# Automation Framework
+# BDD Cucumber Test Automation Framework
 
-This is a test automation framework for the OrangeHRM website.
+A robust test automation framework for OrangeHRM using Selenium WebDriver, TestNG, and Cucumber with BDD approach.
 
-## Getting Started
+## 🚀 Features
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
+- **Behavior-Driven Development (BDD)** using Cucumber
+- **Page Object Model (POM)** design pattern
+- **Multi-browser** support (Chrome, Firefox, Edge)
+- **Extent Reports** and **Allure** reporting
+- **Parallel test execution**
+- **Data-driven testing** support
+- **Hooks** for setup and teardown
+- **Configuration management** for different environments
 
-### Prerequisites
+## 📋 Prerequisites
 
-*   Java Development Kit (JDK) 8 or higher
-*   Maven
+- Java Development Kit (JDK) 11 or higher
+- Maven 3.6.0 or higher
+- Chrome/Firefox/Edge browser installed
+- Git (for version control)
 
-### Installing
+## 🛠 Project Structure
 
-1.  Clone the repository:
+```
+BDDCucumberFramework/
+├── src/
+│   ├── main/
+│   │   └── java/com/orangehrm/
+│   │       ├── pages/         # Page Object classes
+│   │       └── utils/         # Utility classes and helpers
+│   │
+│   └── test/
+│       └── java/com/orangehrm/
+│           ├── hooks/         # Cucumber hooks
+│           ├── runners/       # Test runners
+│           └── stepdefinitions/ # Step definitions
+│       └── resources/
+│           └── features/      # Feature files
+│
+├── target/                   # Compiled classes and test reports
+└── pom.xml                  # Maven configuration
+```
 
-    ```bash
-    git clone https://github.com/your-username/automation-framework.git
-    ```
+## 🚀 Getting Started
 
-2.  Navigate to the project directory:
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/BDDCucumberFramework.git
+   cd BDDCucumberFramework
+   ```
 
-    ```bash
-    cd automation-framework
-    ```
+2. **Build the project**
+   ```bash
+   mvn clean install
+   ```
 
-3.  Install the dependencies:
+## 🧪 Running Tests
 
-    ```bash
-    mvn install
-    ```
-
-## Running the tests
-
-To run the tests, execute the following command:
-
+### Run all tests
 ```bash
 mvn test
 ```
 
-This will run the tests defined in the `testng.xml` file and generate the Allure and Extent reports.
+### Run specific feature file
+```bash
+mvn test -Dcucumber.filter.tags="@smoke"
+```
 
-## Viewing the Reports
+### Run tests in parallel
+```bash
+mvn test -Dcucumber.execution.parallel.enabled=true -Dcucumber.execution.parallel.config.strategy=fixed -Dcucumber.execution.parallel.config.fixed.parallelism=3
+```
+
+## 📊 Test Reports
 
 ### Allure Report
-
-To view the Allure report, run the following command after the tests have finished:
-
+Generate and serve Allure report:
 ```bash
 mvn allure:serve
 ```
 
-This will generate and open the Allure report in your default web browser.
-
 ### Extent Report
+Find the Extent report at:
+```
+test-output/SparkReport/Spark.html
+```
 
-The Extent report is generated automatically at the following location:
+## 🛠 Built With
 
-`test-output/SparkReport/Spark.html`
+- [Selenium WebDriver](https://www.selenium.dev/) - Browser automation
+- [Cucumber](https://cucumber.io/) - BDD framework
+- [TestNG](https://testng.org/) - Test framework
+- [Maven](https://maven.apache.org/) - Dependency management
+- [Allure](https://qameta.io/allure-framework/) - Test reporting
+- [ExtentReports](https://extentreports.com/) - HTML reporting
+- [WebDriverManager](https://github.com/bonigarcia/webdrivermanager) - Automated driver management
 
-You can open this file in your web browser to view the report.
+## 📝 Best Practices
 
-## Built With
+- Follow **Page Object Model** design pattern
+- Use **Gherkin** syntax for feature files
+- Implement **data-driven** tests using Scenario Outline
+- Use **hooks** for common setup/teardown
+- Follow **meaningful naming conventions**
+- Add **descriptive assertions**
+- Use **explicit waits** instead of thread.sleep()
 
-*   [Selenium](https://www.selenium.dev/) - Web Browser Automation
-*   [TestNG](https://testng.org/) - Testing Framework
-*   [Cucumber](https://cucumber.io/) - Behavior-Driven Development
-*   [Maven](https://maven.apache.org/) - Dependency Management
-*   [Allure](https://qameta.io/allure-framework/) - Test Reporting
-*   [ExtentReports](https://extentreports.com/) - Test Reporting
+## 🤝 Contributing
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
